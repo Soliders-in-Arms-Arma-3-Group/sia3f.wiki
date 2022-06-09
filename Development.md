@@ -1,3 +1,8 @@
+# Development Standards
+All standards for writing functions, scripts, configs, macros, documentation, etc. are defined here.
+
+
+# Development Help
 ## Building Addons
 ### Requirements for building
 Note: These requirements are subject to change.  If you have problems building in the future, check back here.
