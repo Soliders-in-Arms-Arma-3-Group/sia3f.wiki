@@ -1,5 +1,5 @@
 ## Building Addons
-### Requirements for building:
+### Requirements for building
 Note: These requirements are subject to change.  If you have problems building in the future, check back here.
 
 - Arma 3 Tools
