@@ -6,18 +6,25 @@ All standards for writing functions, scripts, configs, macros, documentation, et
 ## 1. [Variables](https://community.bistudio.com/wiki/Variables)
 
 ### 1.1 [Private Variables](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope)
-Private variables should be used instead of public variables whenever possible.  They MUST be prefixed with an underscore and have a sufficiently self-explanatory name.
+Private variables should be used instead of public variables whenever possible.  They MUST be prefixed with an underscore.
 
 ### 1.2 [Public Variables](https://community.bistudio.com/wiki/Variables#Global_Scope)
-Public (or global) variable names MUST use the following format: ``sia_COMPONENT_varName``.  the ``varName`` portion MUST NOT begin with ``fnc_``.  They should only be used to save a value that will be used later at an unknown time or place.  Passing values through parameters is always preferrable.  The ``GVAR``<!-- ToDo: add link to macro --> macro family should always be used to define and access public variables.
+Public (or global) variable names MUST use the following format: ``sia3f_COMPONENT_varName``.  the ``varName`` portion MUST NOT begin with ``fnc_``.  They should only be used to save a value that will be used later at an unknown time or place.  Passing values through parameters is always preferrable.  The ``GVAR``<!-- ToDo: add link to macro --> macro family should always be used to define and access public variables.
 
-### 1.3 [Functions](https://community.bistudio.com/wiki/Function)
-All callable code should be defined in its own function.  Code defined in a variable is allowed, strongly discouraged.
-#### 1.3.1 Function Names
-All function names MUST use the following format: ``sia_COMPONENT_fnc_functionName``.  The ``PREP``<!-- ToDo: add link to macro --> macro should always be used to do this.
-#### 1.3.2 Function Files
+### 1.3 Naming Variables
+All variables MUST be named in a way that is sufficiently descriptive in the context of the scope that they are used in; Single character names should NEVER be used.  For public variables, the naming convention specifies the context as the component, meaning that the variable name only needs to explain what the variable's purpose is in relation to the rest of the component.  For a private variable, the scope is the [control structure](https://community.bistudio.com/wiki/Control_Structures) it is initialized in, so the name only needs to explain the variable's purpose in relation to the control structure.  See [Local Variables Scope](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope) and [this example](https://community.bistudio.com/wiki/Code_Optimisation#Optimise_then) (look at the fourth point under "Optimise then").
+
+
+## 2 [Functions](https://community.bistudio.com/wiki/Function)
+All callable code should be defined in its own function.  Code defined in a private variable is allowed, but strongly discouraged.
+
+### 2.1 Function Names
+All function names MUST use the following format: ``sia3f_COMPONENT_fnc_functionName``.  The ``PREP``<!-- ToDo: add link to macro --> macro should always be used to do this.
+
+### 2.2 Function Files
 All functions MUST be put in their own ``.sqf`` files.  The file's name MUST use the following format: ``fnc_functionName.sqf``.  The file MUST be located within the ``COMPONENT\functions\`` subdirectory.
-#### 1.3.3 Function Format
+
+### 2.3 Function Format
 All functions MUST include ``script_component.hpp`` on the first line with all other includes or defines following this.  After the includes and/or defines, all functions MUST have a header in the following format:
 ```
 /*
@@ -39,7 +46,7 @@ All functions MUST include ``script_component.hpp`` on the first line with all o
  * ["something", player] call ace_common_fnc_imanexample
  */
 ```
-Example function:
+Example function (core\functions\fnc_getObjPosATL.sqf):
 ```sqf
 #include "script_component.hpp"
 #include "some_file.hpp"
@@ -48,7 +55,7 @@ Example function:
 
 /*
  * Author: Siege
- * Returns the player's position in ATL format.
+ * Returns the object's position in ATL format.
  *
  * Arguments:
  * 0: Player <OBJECT>
@@ -57,19 +64,21 @@ Example function:
  * The player's position in ATL format <ARRAY>
  *
  * Example:
- * ["something", player] call ace_common_fnc_imanexample
+ * [player] call ace_common_fnc_getObjPosATL
+ * [player] call EFUNC(core, getObjPosATL)
  */
 
 params [
-  ["_player", objNull, [objNull]]
+  ["_object", objNull, [objNull]]
 ];
 
-getPosATL _player
+getPosATL _object
 ```
 
-## 2. [Macros](https://community.bistudio.com/wiki/PreProcessor_Commands#Macros)
 
-2.1 GVAR Family
+## 3. [Macros](https://community.bistudio.com/wiki/PreProcessor_Commands#Macros)
+
+3.1 GVAR Family
 
 
 ***
@@ -86,7 +95,7 @@ Note: These requirements are subject to change.  If you have problems building i
 - ArmaScriptCompiler.exe (Optional)
 
 ### Build Instructions
-1. Ensure that the folder that contains the ``addons`` folder is named ``SIA_3DEN_framework``.
+1. Ensure that the folder that contains the ``addons`` folder is named ``sia3f``.
 2. Setup the project drive (P:\\)
 	- Ensure that there is no current drive with the 'P' label
 	- Open Arma 3 Tools
@@ -97,4 +106,4 @@ Note: These requirements are subject to change.  If you have problems building i
 	- Like the ArmA3p program, this may require you to install other programs from the same page.  This is required for using the ``make.py`` script.
 4. Download the [Arma Script Compiler](https://github.com/dedmen/ArmaScriptCompiler/releases) and move it to the project directory (the same folder as the sqfc.json file).
 5. Run the ``setup.py`` script.  Ensure that the detected paths AND the paths above them are correct.
-6. Run the ``make.py`` script.  This should build the mod into ``.\release\@SIA_3DEN_framework``.
+6. Run the ``make.py`` script.  This should build the mod into ``.\release\@sia3f``.
