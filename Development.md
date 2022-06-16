@@ -77,8 +77,28 @@ getPosATL _object
 
 
 ## 3. [Macros](https://community.bistudio.com/wiki/PreProcessor_Commands#Macros)
+This section will define the ``GVAR`` and ``FUNC`` macro families.  To see a more complete list of available macros, see [ACE 3's Coding Guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines.html#2-macro-usage) or the [CBA_A3 Documentation](https://cbateam.github.io/CBA_A3/docs/index/Macros.html).  Note that since sia3f does not make use of a stringtable, the STRING family macros do not apply.  No macros are required, but those defined below are recommended.
 
 3.1 GVAR Family
+The ``GVAR`` macro family enables easy access of global variables from the current or other modules.  It is strongly recommended to use these in order to prevent duplicate variable names in different modules.  The macro family expands as follows, for the example of the module 'balls':
+
+|Macros|Description|Expands to|
+|------|-----------|----------|
+|GVAR(face)|Gets the ``face`` global variable from the current module.|``sia3f_balls_face``|
+|QGVAR(face)|Gets the ``face`` global variable from the current module as a string.|``"sia3f_balls_face"``|
+|QQGVAR(face)|Gets the ``face`` global variable from the current module with double quotations.  Used inside ``QUOTE`` macros or other strings where double quotation is required.|``""sia3f_balls_face""``|
+|EGVAR(leg, face)|Gets the ``face`` global variable from the ``leg`` module.|``sia3f_leg_face``|
+|QEGVAR(leg, face)|Gets the ``face`` global variable from the ``leg`` module as a string.|``"sia3f_leg_face"``|
+|QQEGVAR(leg, face)|Gets the ``face`` global variable from the ``leg`` module with double quotations.  Used inside ``QUOTE`` macros or other strings where double quotation is required.|``""sia3f_leg_face""``|
+
+3.2 FUNC Family
+The ``FUNC`` macro family enables easy access of functions from the current or other modules.  Use of these macros is recommended in order to ensure the proper naming convention is used when attempting to run macros.  The macro family expands as follows, for the example of the module 'balls':
+|Macros|Description|Expands to|
+|------|-----------|----------|
+|FUNC(face)|Gets the ``face`` function from the current module.|``sia3f_balls_fnc_face``|
+|QFUNC(face)|Gets the ``face`` function from the current module as a string.|``"sia3f_balls_fnc_face"``|
+|EFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module.|``sia3f_leg_fnc_face``|
+|QEFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module as a string.|``"sia3f_leg_fnc_face"``|
 
 
 ***
