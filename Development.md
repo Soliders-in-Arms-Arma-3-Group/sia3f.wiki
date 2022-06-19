@@ -9,17 +9,17 @@ All standards for writing functions, scripts, configs, macros, documentation, et
 Private variables should be used instead of public variables whenever possible.  They MUST be prefixed with an underscore.
 
 ### 1.2 [Public Variables](https://community.bistudio.com/wiki/Variables#Global_Scope)
-Public (or global) variable names MUST use the following format: ``sia3f_COMPONENT_varName``.  the ``varName`` portion MUST NOT begin with ``fnc_``.  They should only be used to save a value that will be used later at an unknown time or place.  Passing values through parameters is always preferrable.  The ``GVAR``<!-- ToDo: add link to macro --> macro family should always be used to define and access public variables.
+Public (or global) variable names MUST use the following format: ``sia3f_COMPONENT_varName``.  the ``varName`` portion MUST NOT begin with ``fnc_``.  They should only be used to save a value that will be used later at an unknown time or place.  Passing values through parameters is always preferrable.  The ``GVAR`` macro family should always be used to define and access public variables.
 
 ### 1.3 Naming Variables
-All variables MUST be named in a way that is sufficiently descriptive in the context of the scope that they are used in; Single character names should NEVER be used.  For public variables, the naming convention specifies the context as the component, meaning that the variable name only needs to explain what the variable's purpose is in relation to the rest of the component.  For a private variable, the scope is the [control structure](https://community.bistudio.com/wiki/Control_Structures) it is initialized in, so the name only needs to explain the variable's purpose in relation to the control structure.  See [Local Variables Scope](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope) and [this example](https://community.bistudio.com/wiki/Code_Optimisation#Optimise_then) (look at the fourth point under "Optimise then").
+All variables MUST be named in a way that is sufficiently descriptive in the context of the scope that they are used in; Single character names should NEVER be used.  Most variable names should be at least 3 characters long; However, there may be exceptions to this.  For public variables, the naming convention specifies the context as the component, meaning that the variable name only needs to explain what the variable's purpose is in relation to the rest of the component.  For a private variable, the scope is the [control structure](https://community.bistudio.com/wiki/Control_Structures) it is initialized in, so the name only needs to explain the variable's purpose in relation to the control structure.  See [Local Variables Scope](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope) and [this example](https://community.bistudio.com/wiki/Code_Optimisation#Optimise_then) (look at the fourth point under "Optimise then").
 
 
 ## 2 [Functions](https://community.bistudio.com/wiki/Function)
 All callable code should be defined in its own function.  Code defined in a private variable is allowed, but strongly discouraged.
 
 ### 2.1 Function Names
-All function names MUST use the following format: ``sia3f_COMPONENT_fnc_functionName``.  The ``PREP``<!-- ToDo: add link to macro --> macro should always be used to do this.
+All function names MUST use the following format: ``sia3f_COMPONENT_fnc_functionName``.  The ``PREP`` macro should always be used to do this.
 
 ### 2.2 Function Files
 All functions MUST be put in their own ``.sqf`` files.  The file's name MUST use the following format: ``fnc_functionName.sqf``.  The file MUST be located within the ``COMPONENT\functions\`` subdirectory.
@@ -101,12 +101,13 @@ The ``FUNC`` macro family enables easy access of functions from the current or o
 |QEFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module as a string.|``"sia3f_leg_fnc_face"``|
 
 ### 3.3 Custom Macros
-This section will define all of the custom macros in sia3f.  These macros will only be available in the module they are defined in or if it is imported in ``script_component.hpp``.
+This section will define the most useful custom macros in sia3f.  To see a full list of ALL macros, visit the individual module's README.  These macros will only be available in the module they are defined in or if they are imported in ``script_component.hpp``.  Each section will define any other modules it imports from directly; To determine ALL of the modules it imports from, go to the imported modules and see what those import from.  Unless specified, all modules import from the ``main`` module.  This section will be organized alphabetically, except for the main module, which will be first.  If a module is not present, one can safely assume that it only imports from ``main`` and does not define any custom macros.
 
-#### 3.3.1 main
+#### 3.3.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
+Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
-| | | |
+|GUI_THEME_COLOR|Gets an array of the user defined GUI colors. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
 
 
 ***
