@@ -110,6 +110,47 @@ Imports CBA macros.
 |GUI_THEME_COLOR|Gets an array of the user defined GUI colors. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
 
 
+# 4. Code Style
+sia3f's style is identical to [ACE3's Code Style](https://ace3.acemod.org/wiki/development/coding-guidelines.html#5-code-style).
+
+
+# 5. Code Standards
+This section will define standards for how code will be written.  The difference between this section and section 4. Code Style is that while code style does not affect how a program is executed, code standards do.
+
+## 5.1 General Standards
+
+### 5.1.1 Error Testing
+All functions must be tested.  If one returns an error or does not function properly, it must be fixed before being merged/committed into the main branch.
+
+### 5.1.2 Unreachable Code
+There shall be no unreachable code.  For example, the following code is prohibited:
+```sqf
+if (false) then {
+  // this code is unreachable
+};
+```
+or
+```sqf
+while { true } do {
+  if (some condition) then {
+    break;
+    systemChat "this code will never be executed";
+  };
+};
+```
+
+### 5.1.3 Always true/false conditions
+No conditions that are always true or false shall exist.  For example, the following code is prohibited:
+```sqf
+if (1 == 1) then {
+  // this if statement is superfluous since the code within will always be executed.
+};
+```
+
+### 5.1.4 Return values
+
+
+
 ***
 # Development Help
 ## Building Addons
