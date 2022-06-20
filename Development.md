@@ -221,6 +221,9 @@ call FUNC(someFunc);
 Variables should be declared at the smallest feasible scope with a meaningful value.  See ACE3's guidelines on [Variable Declarations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#67-variable-declarations) and [Variable Initialization](https://ace3.acemod.org/wiki/development/coding-guidelines.html#68-variable-initialization) for some good examples.  When using ``getVariable``, the value MUST either have a default value given in the statement, or the return value must be checked for a ``nil`` value.  A default value may not be given after a ``nil`` check.  See ACE3's guidelines on [``getVariable``](https://ace3.acemod.org/wiki/development/coding-guidelines.html#611-getvariable) for some good examples.
 
 
+# 6 Design and Performance Considerations
+See ACE3's guidelines on [Design Considerations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#7-design-considerations) section 7.1 - 7.3.  I don't know why they include the hashes macros there, but it is irrelevant to this section.  Additionally, see their guidelines on [Performance Considerations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#8-performance-considerations).
+
 
 ***
 # Development Help
