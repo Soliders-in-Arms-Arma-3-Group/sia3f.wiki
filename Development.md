@@ -115,7 +115,7 @@ sia3f's style is identical to [ACE3's Code Style](https://ace3.acemod.org/wiki/d
 
 
 # 5. Code Standards
-This section will define standards for how code will be written.  The difference between this section and section 4. Code Style is that while code style does not affect how a program is executed, code standards do.
+This section will define standards for how code will be written.  The difference between this section and section 4. Code Style is that while code style does not affect how a program is executed, code standards do.  Some standards are defined elsewhere, notably variable naming conventions and usage.
 
 ## 5.1 General Standards
 
@@ -147,8 +147,25 @@ if (1 == 1) then {
 };
 ```
 
-### 5.1.4 Return values
+### 5.1.4 Function complexity
+A function should only perform one core task.  If an operation (such as getting a value) is sufficiently complex, it may be necessary to move it to a new function.  A good rule of thumb is to ensure functions do not surpass 250 lines of code, excluding function headers and includes.  This point is largely subjective, so use your best judgement (although if a function is 1000 lines long, it's almost certainly too complex).
 
+### 5.1.5 Return values
+If a function is intended to fetch a value, then it MUST always return a value of some sort, even if an error is encountered.  If a function is intended to perform a task, no return value is required.  However, it is highly recommended to provide a boolean return value to indicate if the function was executed properly.
+
+### 5.1.6 Proper use of code parameters in commands
+In commands such as ``for`` and ``while``, where it is possible to execute code in areas intended for specific actions, no actions other than the intended ones are allowed.  For example:
+Good:
+```sqf
+for [{ private _i = 0 }, { _i < 10 }, { _i = _i + 1 }] do {
+  systemChat str _i;
+};
+```
+
+Bad:
+```sqf
+while { someObject setPos (getPos player); true } do {};
+```
 
 
 ***
