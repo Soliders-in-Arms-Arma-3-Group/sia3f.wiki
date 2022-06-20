@@ -221,7 +221,42 @@ call FUNC(someFunc);
 Variables should be declared at the smallest feasible scope with a meaningful value.  See ACE3's guidelines on [Variable Declarations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#67-variable-declarations) and [Variable Initialization](https://ace3.acemod.org/wiki/development/coding-guidelines.html#68-variable-initialization) for some good examples.  When using ``getVariable``, the value MUST either have a default value given in the statement, or the return value must be checked for a ``nil`` value.  A default value may not be given after a ``nil`` check.  See ACE3's guidelines on [``getVariable``](https://ace3.acemod.org/wiki/development/coding-guidelines.html#611-getvariable) for some good examples.
 
 
-# 6 Design and Performance Considerations
+# 6. Documentation Standards
+This section will define how functions, configs, and macros shall be documented.  All code should be documented both as a part of the code and externally for a general overview.  This is done in order to easily understand how each module of the mod functions and relates to the mod as a whole.
+
+## 6.1 README File
+Each module MUST have a README.md file located at the file path ``\addons\MODULE\README.md``.  The title MUST be the module's name.  Following the title, there should be a concise description (no more than 5 sentences.) of what the module's purpose is in the mod.  Elaborate where necessary, but stay within the scope of the module.
+
+### 6.1.1 Config Definitions
+Following the module description, any config entries in the file shall be defined under a subsection, "Config Definitions".  Optionally, give a brief description of what the configs do.  Then, describe each config entry with the config name at the top (e.g, CfgPatches or Cfg3DEN) with all subclasses under its respective config.  Since all configs should have their own file, the file name should be a good reference for the config name.  As 
+
+If the module does not have any config definitions, this can be skipped.
+
+### 6.1.2 Function Definitions
+Since all functions are required to have descriptions within the file they are defined in, only public functions (i.e, ones supported for mission makers to use it in their own code) need to be defined in the README file.  The functions shall be described under a subsection "Function Definitions" and optionally, a brief description of what the module's functions generally do.  The function description must include the full name of the function (see section 2.1 Function Names), the parameters and returns, a brief description or what the function does, examples, and any notes.  For the parameters and returns, a [table](https://www.markdownguide.org/extended-syntax/#tables) must be used, for example:
+
+||Argument|Type|Description|Optional (default value)|
+|-|--------|----|-----------|------------------------|
+|0|Box|Object|Box to add arsenal items to.|Required|
+|1|Items|Array of Strings OR Boolean|Items to add to arsenal.  String for specific class names, true to add all items, false to remove all items.|Optional (true)|
+|**R**|Success|Boolean|True if items successfully added, False if not|Return value|
+
+See [ACE3's framework](https://ace3.acemod.org/wiki/framework/) for more examples; Especially [ace_arsenal_fnc_addStat](https://ace3.acemod.org/wiki/framework/arsenal-framework.html#52-adding-stats-via-a-function) for an example of a function having strict arrays as an argument.
+
+### 6.1.3 Macro Definitions
+After the config and function definitions, ALL macro definitions shall be defined with their name, a description of what they do, the parameters, what its purpose is/what it evaluates to, and example(s).  See the [main macro definitions](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/blob/main/addons/main/README.md#macro-definitions) for examples.
+
+## 6.2 Wiki Pages
+This section will define how wiki pages should be formatted.  Note that only important macros and public functions need be defined in the wiki.
+
+### 6.2.1 Macro Definitions
+All macros intended for direct use must be added to section 3.4 Custom Macros of this wiki.  Give the macro with an example parameter and context (if applicable), a description of what the macro does, and what it will expand to or directly return, whichever is most applicable.
+
+### 6.2.2 Function Definitions
+All public functions must be defined in the [Public Functions](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/wiki/Public-Functions) page of this wiki.  Most, if not all, information can be copied from the module's README.  The page must include the module name as a header and optionally a short description of what all of the functions generally do (e.g, the movement module might deal with getting position info and moving objects).  The function description must include the full name of the function (see section 2.1 Function Names), the parameters and returns, a brief description or what the function does, examples, and any notes.  For the parameters and returns, a [table](https://www.markdownguide.org/extended-syntax/#tables) must be used.  See Section 6.1.2 Function Definitions for an example.
+
+
+# 7. Design and Performance Considerations
 See ACE3's guidelines on [Design Considerations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#7-design-considerations) section 7.1 - 7.3.  I don't know why they include the hashes macros there, but it is irrelevant to this section.  Additionally, see their guidelines on [Performance Considerations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#8-performance-considerations).
 
 
