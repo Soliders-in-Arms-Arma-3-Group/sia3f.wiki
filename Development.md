@@ -192,6 +192,35 @@ Any variable that is a constant MUST be put in a ``#define``.  For private const
 ### 5.1.8 Logging
 Functions should log any errors that occur, whether they be invalid inputs, failure to fetch a variable, or other errors.  Any sufficiently significant events should also be logged (such as some major aspect of the framework starting/finishing loading).  See the Section 3.3 RPT Logging Macros.
 
+## 5.2 Function Parameters
+Parameters of functions should be called through the arguments of ``call`` or ``spawn`` and retrieved through the usage of the ``params`` command.  For consistency, the ``param`` command is not allowed.  If the function is public (i.e, it is supported for mission makers to use it in their own code), the function must check the data type and value (if applicable) of the passed parameters.  The use of the CBA Macro ``PARAM_x`` or ``BIS_fnc_param`` is prohibited.  Global variables should NEVER be used to pass information from one function to another.
+
+Good:
+```sqf
+// in fnc_someFunc.sqf
+params ["_content"];
+hint _content;
+```
+
+```sqf
+["Hello world!"] call FUNC(someFunc);
+```
+
+Bad:
+```sqf
+// in fnc_someFunc.sqf
+hint GVAR(myVar);
+```
+
+```sqf
+GVAR(myVar) = "Hello World!";
+call FUNC(someFunc);
+```
+
+## 5.3 Variables
+Variables should be declared at the smallest feasible scope with a meaningful value.  See ACE3's guidelines on [Variable Declarations](https://ace3.acemod.org/wiki/development/coding-guidelines.html#67-variable-declarations) and [Variable Initialization](https://ace3.acemod.org/wiki/development/coding-guidelines.html#68-variable-initialization) for some good examples.  When using ``getVariable``, the value MUST either have a default value given in the statement, or the return value must be checked for a ``nil`` value.  A default value may not be given after a ``nil`` check.  See ACE3's guidelines on [``getVariable``](https://ace3.acemod.org/wiki/development/coding-guidelines.html#611-getvariable) for some good examples.
+
+
 
 ***
 # Development Help
