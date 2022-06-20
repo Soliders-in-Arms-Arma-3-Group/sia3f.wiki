@@ -100,10 +100,23 @@ The ``FUNC`` macro family enables easy access of functions from the current or o
 |EFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module.|``sia3f_leg_fnc_face``|
 |QEFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module as a string.|``"sia3f_leg_fnc_face"``|
 
-### 3.3 Custom Macros
+### 3.3 RPT Logging Macros
+These macros log messages and/or variables to the RPT log for debugging.  For more info, see the [CBA wiki](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#Debugging).  The RPT logging macros log the following messages, for the example of the function 'test' in the module 'balls':
+|Macros|Description|Message logged|
+|------|-----------|--------------|
+|LOG("some string")|Logs a debug message into the RPT log with the module name.  Only run if [DEBUG_MODE_FULL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_FULL) is defined in ``script_component.hpp``|[SIA3F] (balls) LOG: some string|
+|INFO("some string")|Logs a message to the RPT log with the module name.|[SIA3F] (balls) INFO: some string|
+|WARNING("some string")|Logs a non-critical error in the RPT log with the module name.|[SIA3F] (balls) WARNING: some string|
+|ERROR("some string")|Logs a critical error in the RPT log with the module name.  Only run if [DEBUG_MODE_NORMAL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_NORMAL) or higher is defined in ``script_component.hpp``.|[SIA3F] (balls) ERROR: some string|
+|ERROR_MSG("some string")|Logs a critical error in the RPT log with the module name, file path, and line number (kind of) and displays an error message on screen.  Newlines (\n) in the MESSAGE ("some string" part) will be put on separate lines.|[SIA3f] (balls) ERROR: /z/sia3f/addons/balls/functions/fnc_test.sqf:12 <br></br>            some string|
+|ERROR_WITH_TITLE("some title", "some string")|Logs a critical error in the RPT log with a custom title (instead of just "ERROR"), module name, file path, and line number (kind of).  Newlines (\n) in the MESSAGE ("some string" part) will be put on separate lines.|[SIA3F] (balls) ERROR: some title /z/sia3f/addons/balls/functions/fnc_test.sqf:12 <br></br>            some string|
+|MESSAGE_WITH_TITLE("some title", "some string")|Logs a debug title and message into the RPT log with the module name, file path, and line number (kind of).|[SIA3F] (balls) some title: some string /z/sia3f/addons/balls/functions/fnc_test.sqf:13|
+|TRACE_1("some string", _someVar)|Logs a message and 1-9 variable names and their respective values (number of variables should equal n in TRACE_n()) to the RPT log with the module name, [diag_frameNo](https://community.bistudio.com/wiki/diag_frameNo), file path, and line number (kind of).  Only run if [DEBUG_MODE_FULL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_FULL) is defined in ``script_component.hpp``|[SIA3F] (balls) TRACE: 887 some string:  _someVar="some variable value" /z/sia3f/addons/balls/functions/fnc_test.sqf:14|
+
+### 3.4 Custom Macros
 This section will define the most useful custom macros in sia3f.  To see a full list of ALL macros, visit the individual module's README.  These macros will only be available in the module they are defined in or if they are imported in ``script_component.hpp``.  Each section will define any other modules it imports from directly; To determine ALL of the modules it imports from, go to the imported modules and see what those import from.  Unless specified, all modules import from the ``main`` module.  This section will be organized alphabetically, except for the main module, which will be first.  If a module is not present, one can safely assume that it only imports from ``main`` and does not define any custom macros.
 
-#### 3.3.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
+#### 3.4.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
 Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
@@ -155,6 +168,7 @@ If a function is intended to fetch a value, then it MUST always return a value o
 
 ### 5.1.6 Proper use of code parameters in commands
 In commands such as ``for`` and ``while``, where it is possible to execute code in areas intended for specific actions, no actions other than the intended ones are allowed.  For example:
+
 Good:
 ```sqf
 for [{ private _i = 0 }, { _i < 10 }, { _i = _i + 1 }] do {
@@ -166,6 +180,17 @@ Bad:
 ```sqf
 while { someObject setPos (getPos player); true } do {};
 ```
+
+### 5.1.7 Constants
+Any variable that is a constant MUST be put in a ``#define``.  For private constants used more than once, a define can be put at the top of the file.  A comment should also describe its importance if it is not already clear.  For public constants (used across multiple functions or modules), there are a few steps that must be taken.
+  1. If the module does not already have one, create a file titled ``script_macros.hpp``.
+  2. Define the constant
+  3. In ``script_component.hpp``, add ``#include \z\sia3f\addons\MODULE\script_macros.hpp`` to a new line.
+  4. Add the same include to any other modules' script component.
+  5. If the macro is to be used in functions, document it and all of the modules that import it in section 3.4.  For the documentation, the purpose and context of the constant should be described.  E.g, ``PI``: 3.14 - rounded value of pi - used with circles.
+
+### 5.1.8 Logging
+Functions should log any errors that occur, whether they be invalid inputs, failure to fetch a variable, or other errors.  Any sufficiently significant events should also be logged (such as some major aspect of the framework starting/finishing loading).  See the Section 3.3 RPT Logging Macros.
 
 
 ***
