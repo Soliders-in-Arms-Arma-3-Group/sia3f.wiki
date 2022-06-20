@@ -120,7 +120,7 @@ This section will define the most useful custom macros in sia3f.  To see a full 
 Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
-|GUI_THEME_COLOR|Gets an array of the user defined GUI colors. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
+|GUI_THEME_COLOR|Gets an array of the user defined GUI colors in format RGBA. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
 
 
 # 4. Code Style
