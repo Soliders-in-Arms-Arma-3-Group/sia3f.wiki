@@ -43,7 +43,7 @@ All functions MUST include ``script_component.hpp`` on the first line with all o
  * The return value <BOOL>
  *
  * Example:
- * ["something", player] call ace_common_fnc_imanexample
+ * ["something", player, { some code }] call sia3f_common_fnc_imAnExample
  */
 ```
 Example function (core\functions\fnc_getObjPosATL.sqf):
@@ -64,8 +64,7 @@ Example function (core\functions\fnc_getObjPosATL.sqf):
  * The player's position in ATL format <ARRAY>
  *
  * Example:
- * [player] call ace_common_fnc_getObjPosATL
- * [player] call EFUNC(core, getObjPosATL)
+ * [player] call sia3f_common_fnc_getObjPosATL
  */
 
 params [
