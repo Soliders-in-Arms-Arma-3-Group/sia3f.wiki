@@ -120,6 +120,7 @@ Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
 |GUI_THEME_COLOR|Gets an array of the user defined GUI colors in format RGBA. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
+|GET_CONFIG(bluforFactionName)|Gets the [mission config value](https://community.bistudio.com/wiki/getMissionConfigValue) of ``bluforFactionName`` under the configuration module.  See the configuration module README for a list of valid values.|``(getMissionConfigValue "sia3f_configuration_bluforFactionName")``.
 
 
 # 4. Code Style
