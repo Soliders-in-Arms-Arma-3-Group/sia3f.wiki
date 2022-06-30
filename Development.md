@@ -43,7 +43,7 @@ All functions MUST include ``script_component.hpp`` on the first line with all o
  * The return value <BOOL>
  *
  * Example:
- * ["something", player, { some code }] call sia3f_common_fnc_imAnExample
+ * ["something", player, { some code }] call sia3f_MODULE_fnc_imAnExample
  */
 ```
 Example function (core\functions\fnc_getObjPosATL.sqf):
@@ -64,7 +64,7 @@ Example function (core\functions\fnc_getObjPosATL.sqf):
  * The player's position in ATL format <ARRAY>
  *
  * Example:
- * [player] call sia3f_common_fnc_getObjPosATL
+ * [player] call sia3f_core_fnc_getObjPosATL
  */
 
 params [
@@ -107,7 +107,7 @@ These macros log messages and/or variables to the RPT log for debugging.  For mo
 |INFO("some string")|Logs a message to the RPT log with the module name.|[SIA3F] (balls) INFO: some string|
 |WARNING("some string")|Logs a non-critical error in the RPT log with the module name.|[SIA3F] (balls) WARNING: some string|
 |ERROR("some string")|Logs a critical error in the RPT log with the module name.  Only run if [DEBUG_MODE_NORMAL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_NORMAL) or higher is defined in ``script_component.hpp``.|[SIA3F] (balls) ERROR: some string|
-|ERROR_MSG("some string")|Logs a critical error in the RPT log with the module name, file path, and line number (kind of) and displays an error message on screen.  Newlines (\n) in the MESSAGE ("some string" part) will be put on separate lines.|[SIA3f] (balls) ERROR: /z/sia3f/addons/balls/functions/fnc_test.sqf:12 <br></br>            some string|
+|ERROR_MSG("some string")|Logs a critical error in the RPT log with the module name, file path, and line number (kind of) and displays an error message on screen.  Newlines (\n) in the MESSAGE ("some string" part) will be put on separate lines.|[SIA3F] (balls) ERROR: /z/sia3f/addons/balls/functions/fnc_test.sqf:12 <br></br>            some string|
 |ERROR_WITH_TITLE("some title", "some string")|Logs a critical error in the RPT log with a custom title (instead of just "ERROR"), module name, file path, and line number (kind of).  Newlines (\n) in the MESSAGE ("some string" part) will be put on separate lines.|[SIA3F] (balls) ERROR: some title /z/sia3f/addons/balls/functions/fnc_test.sqf:12 <br></br>            some string|
 |MESSAGE_WITH_TITLE("some title", "some string")|Logs a debug title and message into the RPT log with the module name, file path, and line number (kind of).|[SIA3F] (balls) some title: some string /z/sia3f/addons/balls/functions/fnc_test.sqf:13|
 |TRACE_1("some string", _someVar)|Logs a message and 1-9 variable names and their respective values (number of variables should equal n in TRACE_n()) to the RPT log with the module name, [diag_frameNo](https://community.bistudio.com/wiki/diag_frameNo), file path, and line number (kind of).  Only run if [DEBUG_MODE_FULL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_FULL) is defined in ``script_component.hpp``|[SIA3F] (balls) TRACE: 887 some string:  _someVar="some variable value" /z/sia3f/addons/balls/functions/fnc_test.sqf:14|
