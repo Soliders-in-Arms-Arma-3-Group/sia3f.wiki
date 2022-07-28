@@ -3,28 +3,28 @@
 All standards for writing functions, scripts, configs, macros, documentation, etc. are defined here.  Many of these standards are inspired by [ACE 3's Coding Guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines.html).
 
 
-## 1. [Variables](https://community.bistudio.com/wiki/Variables)
+# 1. [Variables](https://community.bistudio.com/wiki/Variables)
 
-### 1.1 [Private Variables](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope)
+## 1.1 [Private Variables](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope)
 Private variables should be used instead of public variables whenever possible.  They MUST be prefixed with an underscore.
 
-### 1.2 [Public Variables](https://community.bistudio.com/wiki/Variables#Global_Scope)
+## 1.2 [Public Variables](https://community.bistudio.com/wiki/Variables#Global_Scope)
 Public (or global) variable names MUST use the following format: ``sia3f_COMPONENT_varName``.  the ``varName`` portion MUST NOT begin with ``fnc_``.  They should only be used to save a value that will be used later at an unknown time or place.  Passing values through parameters is always preferrable.  The ``GVAR`` macro family should always be used to define and access public variables.
 
-### 1.3 Naming Variables
+## 1.3 Naming Variables
 All variables MUST be named in a way that is sufficiently descriptive in the context of the scope that they are used in; Single character names should NEVER be used.  Most variable names should be at least 3 characters long; However, there may be exceptions to this.  For public variables, the naming convention specifies the context as the component, meaning that the variable name only needs to explain what the variable's purpose is in relation to the rest of the component.  For a private variable, the scope is the [control structure](https://community.bistudio.com/wiki/Control_Structures) it is initialized in, so the name only needs to explain the variable's purpose in relation to the control structure.  See [Local Variables Scope](https://community.bistudio.com/wiki/Variables#Local_Variables_Scope) and [this example](https://community.bistudio.com/wiki/Code_Optimisation#Optimise_then) (look at the fourth point under "Optimise then").
 
 
-## 2 [Functions](https://community.bistudio.com/wiki/Function)
+# 2 [Functions](https://community.bistudio.com/wiki/Function)
 All callable code should be defined in its own function.  Code defined in a private variable is allowed, but strongly discouraged.
 
-### 2.1 Function Names
+## 2.1 Function Names
 All function names MUST use the following format: ``sia3f_COMPONENT_fnc_functionName``.  The ``PREP`` macro should always be used to do this.
 
-### 2.2 Function Files
+## 2.2 Function Files
 All functions MUST be put in their own ``.sqf`` files.  The file's name MUST use the following format: ``fnc_functionName.sqf``.  The file MUST be located within the ``COMPONENT\functions\`` subdirectory.
 
-### 2.3 Function Format
+## 2.3 Function Format
 All functions MUST include ``script_component.hpp`` on the first line with all other includes or defines following this.  After the includes and/or defines, all functions MUST have a header in the following format:
 ```
 /*
@@ -75,10 +75,10 @@ getPosATL _object
 ```
 
 
-## 3. [Macros](https://community.bistudio.com/wiki/PreProcessor_Commands#Macros)
+# 3. [Macros](https://community.bistudio.com/wiki/PreProcessor_Commands#Macros)
 This section will define the ``GVAR`` and ``FUNC`` macro families as well as any custom macros.  To see a more complete list of available macros, see [ACE 3's Coding Guidelines](https://ace3.acemod.org/wiki/development/coding-guidelines.html#2-macro-usage) or the [CBA_A3 Documentation](https://cbateam.github.io/CBA_A3/docs/index/Macros.html).  Note that since sia3f does not make use of a stringtable, the STRING family macros do not apply.  No macros are required, but those defined below are recommended.
 
-### 3.1 GVAR Family
+## 3.1 GVAR Family
 The ``GVAR`` macro family enables easy access of global variables from the current or other modules.  It is strongly recommended to use these in order to prevent duplicate variable names in different modules.  The macro family expands as follows, for the example of the module 'balls':
 
 |Macros|Description|Expands to|
@@ -90,7 +90,7 @@ The ``GVAR`` macro family enables easy access of global variables from the curre
 |QEGVAR(leg, face)|Gets the ``face`` global variable from the ``leg`` module as a string.|``"sia3f_leg_face"``|
 |QQEGVAR(leg, face)|Gets the ``face`` global variable from the ``leg`` module with double quotations.  Used inside ``QUOTE`` macros or other strings where double quotation is required.|``""sia3f_leg_face""``|
 
-### 3.2 FUNC Family
+## 3.2 FUNC Family
 The ``FUNC`` macro family enables easy access of functions from the current or other modules.  Use of these macros is recommended in order to ensure the proper naming convention is used when attempting to run macros.  The macro family expands as follows, for the example of the module 'balls':
 |Macros|Description|Expands to|
 |------|-----------|----------|
@@ -99,7 +99,7 @@ The ``FUNC`` macro family enables easy access of functions from the current or o
 |EFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module.|``sia3f_leg_fnc_face``|
 |QEFUNC(leg, face)|Gets the ``face`` function from the ``leg`` module as a string.|``"sia3f_leg_fnc_face"``|
 
-### 3.3 RPT Logging Macros
+## 3.3 RPT Logging Macros
 These macros log messages and/or variables to the RPT log for debugging.  For more info, see the [CBA wiki](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#Debugging).  The RPT logging macros log the following messages, for the example of the function 'test' in the module 'balls':
 |Macros|Description|Message logged|
 |------|-----------|--------------|
@@ -112,10 +112,10 @@ These macros log messages and/or variables to the RPT log for debugging.  For mo
 |MESSAGE_WITH_TITLE("some title", "some string")|Logs a debug title and message into the RPT log with the module name, file path, and line number (kind of).|[SIA3F] (balls) some title: some string /z/sia3f/addons/balls/functions/fnc_test.sqf:13|
 |TRACE_1("some string", _someVar)|Logs a message and 1-9 variable names and their respective values (number of variables should equal n in TRACE_n()) to the RPT log with the module name, [diag_frameNo](https://community.bistudio.com/wiki/diag_frameNo), file path, and line number (kind of).  Only run if [DEBUG_MODE_FULL](https://cbateam.github.io/CBA_A3/docs/files/main/script_macros_common-hpp.html#DEBUG_MODE_FULL) is defined in ``script_component.hpp``|[SIA3F] (balls) TRACE: 887 some string:  _someVar="some variable value" /z/sia3f/addons/balls/functions/fnc_test.sqf:14|
 
-### 3.4 Custom Macros
+## 3.4 Custom Macros
 This section will define the most useful custom macros in sia3f.  To see a full list of ALL macros, visit the individual module's README.  These macros will only be available in the module they are defined in or if they are imported in ``script_component.hpp``.  Each section will define any other modules it imports from directly; To determine ALL of the modules it imports from, go to the imported modules and see what those import from.  Unless specified, all modules import from the ``main`` module.  This section will be organized alphabetically, except for the main module, which will be first.  If a module is not present, one can safely assume that it only imports from ``main`` and does not define any custom macros.
 
-#### 3.4.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
+### 3.4.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
 Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
