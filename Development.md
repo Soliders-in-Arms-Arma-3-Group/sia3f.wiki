@@ -115,13 +115,17 @@ These macros log messages and/or variables to the RPT log for debugging.  For mo
 ## 3.4 Custom Macros
 This section will define the most useful custom macros in sia3f.  To see a full list of ALL macros, visit the individual module's README.  These macros will only be available in the module they are defined in or if they are imported in ``script_component.hpp``.  Each section will define any other modules it imports from directly; To determine ALL of the modules it imports from, go to the imported modules and see what those import from.  Unless specified, all modules import from the ``main`` module.  This section will be organized alphabetically, except for the main module, which will be first.  If a module is not present, one can safely assume that it only imports from ``main`` and does not define any custom macros.
 
-### 3.4.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#custom-macro-definitions)
+### 3.4.1 [main](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/main#macro-definitions)
 Imports CBA macros.
 |Macros|Description|Expands to|
 |------|-----------|----------|
 |GUI_THEME_COLOR|Gets an array of the user defined GUI colors in format RGBA. Intended for use in .hpp files when defining colors for a GUI.|``{0.13,0.54,0.21,0.8}`` (by default)|
 |GET_CONFIG(bluforFactionName,"NATO")|Gets the [mission config value](https://community.bistudio.com/wiki/getMissionConfigValue) of ``bluforFactionName`` under the configuration module.  If the variable is undefined, the default value is returned ("NATO" in this example).  See the configuration module README for a list of valid values.|``(getMissionConfigValue ["sia3f_configuration_bluforFactionName", "NATO"])``|
 
+### 3.4.2 [configuration](https://github.com/Soliders-in-Arms-Arma-3-Group/sia3f/tree/main/addons/configuration#macro-definitions)
+|Macros|Description|Expands to|
+|------|-----------|----------|
+|SET_CONFIG(hiddenConfigValues,frameworkInit,true)|Sets the [mission config value](https://community.bistudio.com/wiki/set3DENMissionAttribute) of ``frameworkInit``, a config value defined under the ``hiddenConfigValues`` section, to true.  See the configuration module README for a list of all valid section-config pairs.|``"sia3f_configuration_hiddenConfigValues" set3DENMissionAttribute ["sia3f_configuration_frameworkInit", true]``
 
 # 4. Code Style
 sia3f's style is identical to [ACE3's Code Style](https://ace3.acemod.org/wiki/development/coding-guidelines.html#5-code-style).
