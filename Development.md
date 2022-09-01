@@ -285,6 +285,9 @@ Note: These requirements are subject to change.  If you have problems building i
 	- Click the "Mount the Project Drive" button located in the "Other" section
 		- Note that you will have to do this every time you restart your computer.
 	- Run the ArmA3p program from [Mikero Tools](https://mikero.bytex.digital/Downloads).  This will also require you to install a few other programs from the same page.  This will copy and de-pbo all of Arma's game files to the project drive, which is required for some other projects.  I don't know if this is required because I do not feel like deleting the files to check.  Note that this can take multiple hours due to how the program extracts PBOs.
+- DeOgg
+- ExtractPbo
+- DePbo
 3. Setup Mikero Tools PboProject.
 	- Like the ArmA3p program, this may require you to install other programs from the same page.  This is required for using the ``make.py`` script.
 4. Download the [Arma Script Compiler](https://github.com/dedmen/ArmaScriptCompiler/releases) and move it to the project directory (the same folder as the sqfc.json file).
