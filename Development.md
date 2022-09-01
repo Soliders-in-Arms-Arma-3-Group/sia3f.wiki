@@ -288,6 +288,7 @@ Note: These requirements are subject to change.  If you have problems building i
 - DeOgg
 - ExtractPbo
 - DePbo
+- DeRap
 3. Setup Mikero Tools PboProject.
 	- Like the ArmA3p program, this may require you to install other programs from the same page.  This is required for using the ``make.py`` script.
 4. Download the [Arma Script Compiler](https://github.com/dedmen/ArmaScriptCompiler/releases) and move it to the project directory (the same folder as the sqfc.json file).
