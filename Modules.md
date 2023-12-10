@@ -1,13 +1,13 @@
-# main
+# 1. main
 
 Backbone of other components, defining most of the commonly used macros.  Highly recommended, if not required, for use with CBA macros.
 
-## Macro Definitions
+## 1.1 Macro Definitions
 
 Custom macros not imported from CBA are defined here.
 ***
 
-### LOG_FUNC_START
+### 1.1.1 LOG_FUNC_START
 Log the start of a function to the RPT file.  Should be inserted into the first line that is meant to be executed in a function, i.e, after any if statement that checks for mod presence, config values, etc.
 
 Example RPT file output for the 'test' function in module 'balls':
@@ -15,7 +15,7 @@ Example RPT file output for the 'test' function in module 'balls':
 [SIA3F] (balls) Function Started: /z/sia3f/addons/balls/functions/fnc_test.sqf
 ```
 
-### LOG_FUNC_END
+### 1.1.2 LOG_FUNC_END
 Log the end of a function to the RPT file.  Should be inserted after the last line that is meant to be executed in a function.
 
 Example RPT file output for the 'test' function in module 'balls':
@@ -23,7 +23,7 @@ Example RPT file output for the 'test' function in module 'balls':
 [SIA3F] (balls) Function Ended: /z/sia3f/addons/balls/functions/fnc_test.sqf
 ```
 
-### LOG_FUNC_END_ERROR(error)
+### 1.1.3 LOG_FUNC_END_ERROR(error)
 Log an error that causes a function to stop before the end (e.g, ``if (condition) exitWith {};``).
 
 Example RPT file output for the 'test' function in module 'balls' with an `error` value of `"test"`:
@@ -31,7 +31,7 @@ Example RPT file output for the 'test' function in module 'balls' with an `error
 [SIA3F] (balls) Function ended with error: test - /z/sia3f/addons/ace/functions/fnc_test.sqf
 ```
 
-### GUI_THEME_RGB_<R/G/B>
+### 1.1.4 GUI_THEME_RGB_<R/G/B>
 Get user defined GUI red/green/blue value.  Intended for use in GUI controls.  No parameters.
 
 Default returns:
@@ -47,7 +47,7 @@ GUI_THEME_RGB_R
 ```
 ***
 
-### GUI_THEME_ALPHA
+### 1.1.5 GUI_THEME_ALPHA
 Get user defined GUI alpha (transparency) value where a higher value is less transparent.  Intended for use in GUI controls.  By default, will return 0.8.  No parameters.
 
 Example:
@@ -57,7 +57,7 @@ GUI_THEME_ALPHA
 ```
 ***
 
-### GUI_THEME_COLOR
+### 1.1.6 GUI_THEME_COLOR
 Gets a .hpp formatted array of the user defined GUI colors.  Intended for use in .hpp files when defining colors for a GUI.  By default, will return ``{0.13,0.54,0.21,0.8}``.  No parameters.
 
 Example (relevant code marked by  ``!``, everything else is for context):
@@ -81,7 +81,7 @@ class GVAR(someGUI) {
 ```
 ***
 
-### GET_CONFIG(var,default)
+### 1.1.7 GET_CONFIG(var,default)
 Gets the [mission config value](https://community.bistudio.com/wiki/getMissionConfigValue) of a variable, returning the ``default`` value if ``var`` is undefined.  Intended for use to get the framework settings set in the Eden Editor.
 
 Parameters: ``var``: the variable name to be fetched from the mission config. ``default``: the default value to return is ``var`` is undefined.
@@ -93,7 +93,7 @@ private _personalRadioClassname = ["ACRE_PRC343", "ACRE_BF888S"] select GET_CONF
 ```
 ***
 
-### PREP(fncName)
+### 1.1.8 PREP(fncName)
 Originally from CBA and modified for the ACE 3 mod, which is where it was stolen from.  Loads and caches a function for later use with the ``FUNC``<!-- ToDo: add link to macro --> macro.
 
 Parameters: ``fncName``: the function name
@@ -107,15 +107,15 @@ PREP(exampleFunction);
 ```
 ***
 
-# core
+# 2. core
 
 Handles all of the vanilla/essential aspects of the framework e.g, start mission, mission phases.
 
-# configuration
+# 3. configuration
 
 Handles all functionality in the Eden Editor.  (Note: The expression attribute for objects is only executed on the server.  I do not fully understand this, but I *think* that it works on local MP and singleplayer, but only on the server for dedicated MP.)
 
-## Config Definitions
+## 3.1 Config Definitions
 This will define all of the variables that can be used with ``GET_CONFIG(var,default)``.  The following table lists the variable name, in-game name, description , and type of  every config value.  Ordered in the same way it is in-game.
 
 ``frameworkSettings`` section:
@@ -163,10 +163,10 @@ This will define all of the variables that can be used with ``GET_CONFIG(var,def
 |roles|Hashmap of roles and all of their properties.  Value array is ``[isMedic, isEngineer, hasHandheldRadio, hasManpackRadio, [additional items]]``.|Hashmap|createHashMap|
 |groups|Hashmap of roles and all of their properties.  Value array is ``[isMedic, isEngineer, hasHandheldRadio, hasManpackRadio, [additional items], [roles in group]]``|Hashmap|createHashMap|
 
-## Macro Definitions
+## 3.2 Macro Definitions
 This module's custom macros are defined here.  They cannot be used outside of this module.
 
-### SET_CONFIG(section,var,value)
+### 3.2.1 SET_CONFIG(section,var,value)
 Sets the [mission config value](https://community.bistudio.com/wiki/set3DENMissionAttribute) of a variable.  Should be followed by ``do3DENAction "MissionSave";`` in order to actually save the value.  Using ``GET_CONFIG`` on the variable without first saving will return the old value.
 
 |Parameter|Description|
@@ -175,10 +175,10 @@ Sets the [mission config value](https://community.bistudio.com/wiki/set3DENMissi
 |var|The config value to set.  See the tables above for valid values.|
 |value|The value to set to ``var``.
 
-# ace
+# 4. ace
 
 Adds [ace](https://steamcommunity.com/workshop/filedetails/?id=463939057) items to the arsenal, takes over vanilla core functions (e.g, interaction, arsenal) where necessary, and adds on to core functions such as safe start.
 
-# radio
+# 5. radio
 
 Handles radio channels, settings, arsenal items, etc for [ACRE2](https://steamcommunity.com/workshop/filedetails/?id=751965892) or [TFAR](https://steamcommunity.com/workshop/filedetails/?id=894678801) (TFAR functionality is not yet implemented).
